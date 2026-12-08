@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help and setup · Wellpause</title>
+<meta name="description" content="Set up Wellpause with Shizuku or ADB mode, keep it running in the background, and answers to common questions.">
+<meta name="theme-color" content="#1B7A52">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./"><img src="icon.svg" alt=""><span>Wellpause</span></a>
+  <nav><a href="./">Home</a><a href="help.html" aria-current="page">Help</a><a href="privacy.html">Privacy</a></nav>
+</div></header>
+
+<main class="page wrap narrow">
+  <h1>Help and setup</h1>
+  <p class="meta">Wellpause needs Android 11 or newer. No root needed.</p>
+
+  <div class="toc">
+    <ul>
+      <li><a href="#setup">Set up pausing: Shizuku or ADB mode</a></li>
+      <li><a href="#background">Keep Wellpause running in the background</a></li>
+      <li><a href="#uninstall">Uninstalling</a></li>
+      <li><a href="#faq">Questions</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+
+  <h2 id="setup">Set up pausing</h2>
+  <p>Android doesn't let ordinary apps pause other apps. Wellpause gets that one ability in one of two ways. The setup card on Wellpause's home screen walks you through either.</p>
+
+  <h3>Option 1: Shizuku (no computer)</h3>
+  <ol>
+    <li>Install <a href="https://shizuku.rikka.app/download/">Shizuku</a>, a free, open-source app.</li>
+    <li>Connect to Wi-Fi. In Android Settings → About phone, tap <em>Build number</em> 7 times to turn on Developer options.</li>
+    <li>Open Shizuku and follow its <em>Start via Wireless debugging</em> steps: pair it once using the pairing code from Developer options → Wireless debugging, then tap Start.</li>
+    <li>Open Wellpause and tap <em>Fix</em> next to Shizuku to allow it.</li>
+  </ol>
+  <p>Shizuku stops when the phone restarts. Open Shizuku and tap Start again after each reboot. Until then, Wellpause can't pause or unpause apps.</p>
+
+  <h3>Option 2: ADB mode (once, with a computer)</h3>
+  <p>Wellpause becomes the phone's <em>device owner</em> and pauses apps by itself. It keeps working after reboots.</p>
+  <ol>
+    <li>Android allows this only with no accounts on the phone. Temporarily remove every account in Settings → Passwords &amp; accounts (Google, Samsung, Xiaomi and so on). You'll add them back afterwards; your data stays in the cloud.</li>
+    <li>Turn on Developer options (above) and then USB debugging. Install <a href="https://developer.android.com/tools/releases/platform-tools">Android platform tools</a> on a computer and connect the phone by USB.</li>
+    <li>Run:
+      <pre><code>adb shell dpm set-device-owner app.wellpause/.privileged.OwnerReceiver</code></pre>
+      You should see <code>Success: Device owner set</code>.</li>
+    <li>Add your accounts back.</li>
+  </ol>
+  <p>Good to know: Android then shows "This device is managed" in Quick Settings and on the lock screen. Wellpause manages nothing except the apps you limit. To turn ADB mode off, use Wellpause → Settings → Pausing method.</p>
+  <p>If you see <em>"Not allowed to set the device owner because there are already some accounts"</em>, an account is still on the phone. Some phones also have hidden work profiles or a second user; remove those too.</p>
+
+  <h2 id="background">Keep Wellpause running in the background</h2>
+  <p>Wellpause has to run in the background to pause an app when its time or grace period ends. Many phones stop background apps to save battery, and then limits quietly stop working.</p>
+  <ul>
+    <li>Allow the battery exemption when the setup card asks, or in Wellpause → Settings → Running in the background.</li>
+    <li>Some brands add their own switches. Wellpause shows the steps for your phone and opens the right screen:
+      <ul>
+        <li><strong>Xiaomi, Redmi, POCO:</strong> turn on Autostart; set Battery saver to "No restrictions"; lock Wellpause in Recents.</li>
+        <li><strong>Samsung:</strong> keep Wellpause out of Sleeping and Deep sleeping apps; set Battery to "Unrestricted".</li>
+        <li><strong>OnePlus, OPPO, realme:</strong> allow Auto launch and background activity; lock Wellpause in Recents.</li>
+        <li><strong>vivo, iQOO:</strong> allow background power use and auto-start.</li>
+        <li><strong>Huawei, Honor:</strong> in App launch, turn off "Manage automatically" and allow all three options.</li>
+      </ul>
+    </li>
+  </ul>
+  <p><a href="https://dontkillmyapp.com/">dontkillmyapp.com</a> has detailed guides for many more phones.</p>
+
+  <h2 id="uninstall">Uninstalling</h2>
+  <ol>
+    <li>In Wellpause → Settings, tap <em>Delete all app timers</em>. This unpauses every limited app. Skipping this can leave apps hidden or suspended after Wellpause is gone.</li>
+    <li>If you use ADB mode, turn it off in Settings → Pausing method. Android won't uninstall a device owner.</li>
+    <li>Uninstall Wellpause as usual. All its data is deleted with it.</li>
+  </ol>
+  <p>If an app stays hidden after uninstalling, find it in Android Settings → Apps (show all apps or system apps) and tap <em>Enable</em>, or reinstall Wellpause and do step 1.</p>
+
+  <h2 id="faq">Questions</h2>
+  <details>
+    <summary>Why can't I open a limited app from its icon?</summary>
+    <p>That's the point: limited apps stay paused, so a reflex tap doesn't open them. Open them from a Wellpause widget, folder or shortcut while they have time left. When you leave, a short grace period runs (5 minutes by default) before the app pauses again.</p>
+  </details>
+  <details>
+    <summary>Can I keep an app paused without a time limit?</summary>
+    <p>Yes. In the timer dialog, choose <strong>No limit</strong>. The app stays paused, so it can't run in the background or send notifications, which helps with battery and clutter. Open it from a Wellpause widget, folder or shortcut whenever you need it; it pauses again shortly after you leave. There's no countdown, warning or time's-up.</p>
+  </details>
+  <details>
+    <summary>What's the difference between Disable and Suspend?</summary>
+    <p><strong>Disable</strong> hides the app completely: no icon, nothing runs, no notifications. <strong>Suspend</strong> keeps a greyed-out icon; tapping it shows that the app is paused, and its notifications are hidden. Choose a default in Settings and change it per app.</p>
+  </details>
+  <details>
+    <summary>Will I miss messages from paused apps?</summary>
+    <p>While an app is paused, its notifications don't arrive. Your default phone and SMS apps can never be paused, so calls and texts still arrive. If you need notifications from an app, don't limit it, or set a generous limit.</p>
+  </details>
+  <details>
+    <summary>Do paused apps still update?</summary>
+    <p>The Play Store can't update an app while it's disabled. Wellpause opens a weekly 30-minute update window (Settings → App updates) and you can open one now with <em>Update apps now</em>.</p>
+  </details>
+  <details>
+    <summary>I need an app right now and its time is up.</summary>
+    <p>Extend from the notification, or from the app's page in Wellpause. You may be asked to take a short pause first, depending on your settings. In an emergency, Settings → <em>Panic: unpause everything</em> unpauses all apps and puts timers on hold.</p>
+  </details>
+  <details>
+    <summary>Limits stopped working after a restart.</summary>
+    <p>If you use Shizuku, start it again after every reboot. Also check the battery settings in <a href="#background">Keep Wellpause running</a>.</p>
+  </details>
+  <details>
+    <summary>Why does Wellpause need Usage access?</summary>
+    <p>To know which app is on screen and for how long. That's how it measures screen time and enforces timers. It's read and kept on the phone only. See the <a href="privacy.html">privacy policy</a>.</p>
+  </details>
+  <details>
+    <summary>Does Wellpause cost anything?</summary>
+    <p>No. Every feature is free. You can leave an optional tip in About → Support Wellpause; tips unlock nothing. Payment is handled by Google Play.</p>
+  </details>
+  <details>
+    <summary>I moved to a new phone.</summary>
+    <p>On the old phone, use Settings → Backup to export a file, move it to the new phone, and restore it there. Wellpause is excluded from Android's own cloud backup, so this is the only way to bring your setup across.</p>
+  </details>
+
+  <h2 id="contact">Contact</h2>
+  <p>Questions, bugs or ideas: <a href="https://github.com/rumadroid/rumadroid.github.io/issues">open an issue on GitHub</a>. Please include your phone model and Android version, and leave out anything personal: issues are public.</p>
+</main>
+
+<footer><div class="wrap">
+  <a href="help.html">Help</a><a href="privacy.html">Privacy policy</a><a href="help.html#contact">Contact</a>
+  <span class="right">Android is a trademark of Google LLC. Google Play is a trademark of Google LLC.</span>
+</div></footer>
+</body>
+</html>

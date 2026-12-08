@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy · Wellpause</title>
+<meta name="description" content="Wellpause privacy policy. No ads, no accounts, no analytics and no internet permission. Everything stays on your phone.">
+<meta name="theme-color" content="#1B7A52">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./"><img src="icon.svg" alt=""><span>Wellpause</span></a>
+  <nav><a href="./">Home</a><a href="help.html">Help</a><a href="privacy.html" aria-current="page">Privacy</a></nav>
+</div></header>
+
+<main class="page wrap narrow">
+  <h1>Privacy policy</h1>
+  <p class="meta">Effective 7 December 2026. Applies to Wellpause (<code>app.wellpause</code>) for Android.</p>
+
+  <p><strong>In short:</strong> Wellpause is a free app (tips are optional) with no ads, no accounts, no analytics, no crash reporting and no internet permission. It cannot send anything off your phone, and we never receive any of your data.</p>
+
+  <h2>What it reads, on your phone only</h2>
+  <ul>
+    <li><strong>App usage events (Usage access):</strong> which app was in the foreground and when, and when the screen turned on, off and was unlocked. These measure screen time, enforce your app timers, and build your timeline and insights, all on the phone.</li>
+    <li><strong>The list of apps you can launch:</strong> so you can pick apps and see their names and icons.</li>
+    <li><strong>Installed icon packs:</strong> only their names and icons, if you choose one for Wellpause's widgets.</li>
+  </ul>
+
+  <h2>What it stores, on your phone only</h2>
+  <ul>
+    <li>Your app timers, folders, extensions and their reasons, and a log of when apps were paused and unpaused. Extensions and logs older than 30 days are deleted automatically.</li>
+    <li>Daily screen-time totals per app and daily unlock counts, for weekly averages and insights. These are deleted after 6 months. The minute-by-minute timeline is not stored: it is read from Android's own usage history, which Android keeps for about a week.</li>
+    <li>Your settings. If you set an app-lock PIN, only a salted, one-way hash of it is stored, never the PIN itself. Fingerprint and face checks are done by Android; Wellpause only learns whether they passed.</li>
+  </ul>
+  <p>Wellpause never uploads anything. It is excluded from Android's cloud backup, so this data doesn't leave the phone that way either.</p>
+
+  <h2>What it changes</h2>
+  <p>Only for apps you choose, Wellpause disables, hides or suspends them, brings them back, stops them and returns you to the home screen when a timer runs out. It does this through Shizuku or, in ADB mode, as device owner. In ADB mode it uses no device-management power beyond that: it doesn't see or control your accounts, other apps' data, location or network. It never pauses system-critical apps.</p>
+  <p>Shizuku is a separate app with its own developer; Wellpause only asks it to run the commands above.</p>
+
+  <h2>Backups</h2>
+  <p>If you export a backup or turn on weekly backups, Wellpause writes a file (your settings, timers, folders and, if you choose, daily screen-time history) to a location you pick. It is a plain JSON file, so keep it somewhere private. If that location is a synced folder, your sync provider's own policy applies to it. Backups never include your app-lock PIN.</p>
+
+  <h2>Tips</h2>
+  <p>Tips are optional and unlock nothing. If you leave one, Google Play handles the payment under <a href="https://policies.google.com/privacy">Google's privacy policy</a>. Wellpause never sees your payment details; it only learns that a tip went through, and keeps a count of your tips on the phone.</p>
+
+  <h2>Sharing</h2>
+  <p>Wellpause shares no data with anyone, because it has none to share. Nothing is sold.</p>
+
+  <h2>Deleting your data</h2>
+  <p>There is no account and no copy anywhere else, so there is nothing for us to delete on our side. To delete everything on your phone, uninstall Wellpause, or clear its storage in Android's App info. Before uninstalling, use Settings → Delete all app timers so your limited apps are unpaused first. If you use ADB mode, also turn it off in Settings → Pausing method; Android doesn't allow uninstalling a device owner. Backup files you exported are yours to delete.</p>
+
+  <h2>Children</h2>
+  <p>Wellpause is not directed at children.</p>
+
+  <h2>Changes</h2>
+  <p>If this policy changes, the new version will ship with an app update and appear on this page, with a new effective date.</p>
+
+  <h2 id="contact">Contact</h2>
+  <p>Questions about privacy: <a href="https://github.com/rumadroid/rumadroid.github.io/issues">open an issue on GitHub</a>, or use the developer email on the Wellpause Play Store listing.</p>
+</main>
+
+<footer><div class="wrap">
+  <a href="help.html">Help</a><a href="privacy.html">Privacy policy</a><a href="help.html#contact">Contact</a>
+  <span class="right">Android is a trademark of Google LLC. Google Play is a trademark of Google LLC.</span>
+</div></footer>
+</body>
+</html>
